@@ -1,0 +1,705 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,margin=0.7in,columnsep=0.25in]{geometry}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array,tabularx}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\setlength{\columnsep}{0.25in} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\textbf{AI-Assisted Learning vs. Group Study: A Comparison of University
+Students' Learning Outcomes}
+
+M. Hammas (24K-0955), Zia ur Rehman Hashmi (24K-0817)
+
+\emph{Department of Computer Science, FAST-NUCES, Karachi, Pakistan
+(BCS-5K)}
+
+k240955@nu.edu.pk, k240817@nu.edu.pk
+
+\twocolumn
+
+\emph{\textbf{Abstract---}}This study compares AI-assisted individual
+study and face-to-face group study as experienced by undergraduate
+students at FAST University. A quantitative, cross-sectional Google
+Forms survey yielded 26 responses. The responses were summarised by
+counting answers, calculating percentages, and reporting average
+ratings. Students gave AI tools an average rating of 4.12 out of 5 for
+helping them understand difficult topics. In a direct comparison, 42.3\%
+selected AI-assisted study as more helpful for understanding difficult
+concepts, while 38.5\% considered both methods equally helpful. For
+remembering material after one week, the average self-reported rating
+was 3.27 out of 5 for group discussions and 2.92 out of 5 for
+AI-assisted study. Overall, 57.7\% preferred combining both approaches.
+Overdependence on AI (61.5\%) and distractions during group study
+(69.2\%) were the most frequently selected difficulties. These findings
+describe the perceptions of a small convenience sample; they do not
+establish objective learning gains or causal superiority of either
+method.
+
+\emph{\textbf{Index Terms---}}AI-assisted learning, group study,
+university students, learning outcomes, student perceptions, survey
+research.
+
+\textbf{\textsc{1. INTRODUCTION}}
+
+Generative AI tools such as ChatGPT are now widely used by university
+students to understand concepts and revise course material, while group
+study remains a familiar alternative. Kasneci et al. {[}1{]} note that
+these tools offer clear educational opportunities but also challenges,
+including the need for critical thinking. Students therefore often
+choose between studying alone with an AI assistant and studying together
+with peers.
+
+Research on the two approaches is growing, but they are rarely compared
+directly. Reviews of ChatGPT in education report benefits that vary by
+subject, alongside concerns about accuracy and academic integrity
+{[}2{]}, {[}3{]}. Experimental studies suggest that AI can raise
+immediate performance without improving deeper learning: Bastani et al.
+{[}4{]} found that students who lost access to an unrestricted GPT-4
+tool performed worse than peers who never had it, and Fan et al. {[}5{]}
+reported essay gains without significantly higher knowledge gain or
+transfer, a pattern they called ``metacognitive laziness''. Early
+evidence of weaker recall among LLM users {[}6{]} points the same way.
+Meanwhile, meta-analyses report positive effects of cooperative and
+collaborative learning on achievement {[}7{]}, {[}8{]}.
+
+Most existing studies examine school students, general attitudes toward
+AI, or AI against a no-tool control. Fewer compare AI-assisted study
+directly with group study, and local evidence from Pakistani university
+students, including those at FAST University, is limited.
+
+The purpose of this study is to compare how university students
+experience AI-assisted individual study and group study. We will examine
+how useful students find each method for understanding course material,
+how they compare the two methods in remembering material over time, and
+how difficult they find each method.
+
+We will conduct a survey of undergraduate students at FAST University.
+The questionnaire will ask how students use each method and how useful
+and difficult they find it, using clear closed questions with rating
+scales, and participation will be voluntary and anonymous. The study is
+limited to students' reported experiences at one university, so it
+offers context-specific evidence from FAST University rather than claims
+for every learner. Its findings may help students and instructors decide
+when to combine AI tools with collaborative study.
+
+The rest of this paper presents the literature review, methodology,
+results, discussion, and conclusion with recommendations.
+
+\emph{\textbf{1.1 Literature Review}}
+
+In this research, Generative AI (GenAI) refers to large language model
+chatbots such as ChatGPT that generate text answers to a
+student\textquotesingle s questions, as described by Kasneci et al.
+{[}1{]} and Lo {[}2{]}. AI-assisted study means that a student uses such
+a tool on their own to get explanations, examples, and clarification of
+course material, similar to the individual use of GPT-based tools
+studied by Bastani et al. {[}4{]} and Fan et al. {[}5{]}. Group study
+refers to face-to-face cooperative learning, in which a small group of
+peers works on the same material by discussing ideas and explaining
+topics to one another, following the cooperative learning described by
+Kyndt et al. {[}7{]}. Both are treated as learning tools, and in this
+study their usefulness is judged by students\textquotesingle{} own
+reported understanding and retention of course material.
+
+\emph{\textbf{1.1.1 GenAI as a Learning Tool}}
+
+GenAI can give students instant explanations, answer questions at any
+time, and adapt to the level of the learner. Kasneci et al. {[}1{]}
+discuss these opportunities for personalised learning, but stress that
+the tools must be used with care and critical thinking. Lo {[}2{]}
+reviewed early research on ChatGPT in education and reported that its
+usefulness varies across subjects, with concerns about accuracy and
+academic integrity remaining. Similarly, Tlili et al. {[}3{]} examined
+ChatGPT as a case study of chatbots in education and highlighted its
+potential to support learning, while also pointing to concerns such as
+cheating, honesty, and over-reliance on the tool.
+
+\emph{\textbf{1.1.2 Group Study as a Learning Tool}}
+
+Group study offers different strengths. Students are required to
+explain, question, and defend their ideas, which can deepen
+understanding. Kyndt et al. {[}7{]} conducted a meta-analysis of
+face-to-face cooperative learning and found a positive effect on both
+achievement and attitudes. Jeong et al. {[}8{]} found a similar moderate
+positive effect of computer-supported collaborative learning in STEM
+education. However, these reviews describe collaboration in general and
+do not compare it directly with AI-assisted study.
+
+\emph{\textbf{1.1.3 Earlier Research on AI and Student Learning}}
+
+Several studies have examined how AI tools affect what students actually
+learn. Bastani et al. {[}4{]} ran a large field experiment with nearly
+one thousand high school mathematics students. Students who used a
+standard GPT-4 interface performed better during practice, but performed
+worse than students who never had access once the tool was removed. A
+version designed with learning safeguards largely reduced this negative
+effect. Building on this area, Fan et al. {[}5{]} compared 117
+university students receiving support from ChatGPT, a human expert, a
+checklist tool, or no extra tool. The ChatGPT group improved most in
+essay score, but its knowledge gain and transfer were not significantly
+different from the other groups. The authors described a pattern of
+``metacognitive laziness'', in which learners depend on the AI and
+engage less in monitoring and evaluating their own understanding.
+
+Research has also looked at memory and mental effort. Kosmyna et al.
+{[}6{]} studied essay writing with an LLM, a search engine, or no tool,
+and recorded brain activity. LLM users showed the weakest neural
+connectivity and had more difficulty quoting their own work. However,
+this study is a preprint with a small sample and a single writing task,
+so its findings should be treated as early evidence. Together, these
+studies suggest that AI can raise immediate performance, but that its
+effect on deeper learning and later recall depends on how actively
+students use it. Since both AI and group study have strengths and risks,
+students and instructors need evidence about which one students find
+more useful for a given task.
+
+\emph{\textbf{1.1.4 Focus of This Study}}
+
+Based on the existing literature, our research focuses on a comparison
+between two ways of studying: individual study with an AI assistant, and
+study in a small peer group without AI. We will conduct a survey of
+undergraduate students at FAST University to find out how they use each
+method and how useful they find it for understanding and remembering
+course material.
+
+Unlike studies that mainly examine general attitudes toward AI, or that
+test AI against a no-tool control, our research compares AI-assisted
+study with group study from the point of view of the same students.
+
+\emph{\textbf{1.1.5 Research Gap and Research Questions}}
+
+Although many studies have investigated GenAI in education, several
+research gaps remain. Many studies examine school students, general
+attitudes, or AI against no tool at all. Fewer studies compare
+AI-assisted study directly with peer group study. To the best of our
+knowledge, there is also limited local evidence from Pakistani
+university students, including those at FAST University, on this
+question.
+
+To address these gaps, our research will investigate the following
+questions:
+
+1. How useful do students find AI-assisted individual study and group
+study for understanding course material?
+
+2. How do students compare the two methods in terms of remembering the
+material over time?
+
+3. How difficult do students find each method?
+
+By answering these questions, our study aims to provide a small,
+practical comparison of how students experience AI-assisted study and
+group study, and to contribute local evidence from FAST University to
+the existing research on GenAI in higher education.
+
+\textbf{\textsc{2.0 METHODOLOGY}}
+
+\emph{\textbf{2.1 Research Design and Participants}}
+
+A quantitative, comparative, cross-sectional survey design was used.
+Data were collected at one point in time through an online
+questionnaire. The same respondents answered questions about AI-assisted
+individual study and group study. The analysis is descriptive and
+compares students' reported experiences; it does not establish causal
+effects of either method.
+
+The target population was undergraduate students enrolled at FAST
+National University of Computer and Emerging Sciences. Students from
+different semesters and academic programmes were eligible to participate
+if they were willing and had sufficient experience with the learning
+methods to answer the questionnaire.
+
+Convenience sampling was used. Participants were undergraduate students
+who could be reached through the researchers' student network and who
+chose to complete the questionnaire. A total of 26 submitted responses
+were received and included in the analysis. The participants came from
+different semesters and degree programmes, although students in the
+5th--6th semesters and students enrolled in BS Computer Science formed
+the largest groups. Because the sample was small and based on
+availability, it should not be treated as representative of all FAST
+students or university students in Pakistan.
+
+\emph{\textbf{2.2 Survey Instrument and Measures}}
+
+Data were collected through an online Google Forms questionnaire. The
+questionnaire covered student information and study habits, experiences
+with AI-assisted learning, experiences with group study, perceived
+learning and retention, and general preferences. It included demographic
+questions, five-point Likert-scale statements, multiple-choice
+questions, multiple-answer questions about difficulties, and open-ended
+questions. Respondents were asked to consider their own experiences with
+both methods.
+
+For this study, AI-assisted individual study means studying
+independently while using an AI chatbot to obtain explanations,
+examples, or clarification of course material. Group study means
+face-to-face cooperative study in a small group of peers, without using
+AI during the group-study activity.
+
+The main comparison factor was the learning method: AI-assisted
+individual study or face-to-face group study. The questionnaire included
+four five-point rating items about AI-assisted learning and three
+five-point rating items about group study. One-week recall was measured
+through separate five-point questions asking respondents how well they
+usually remembered material after studying with each method. Preferences
+were measured through direct-choice questions, while difficulties were
+measured through multiple-answer checklists. As an exploratory
+internal-consistency check, Cronbach's alpha was calculated for the four
+AI-related rating items ($\\alpha$ = .90) and the three group-study rating items
+($\\alpha$ = .87). Given the small convenience sample, these coefficients should
+be interpreted cautiously. The findings report individual item results;
+no composite score was used as an overall measure of learning
+performance.
+
+\emph{\textbf{2.3 Data Analysis}}
+
+Frequencies and percentages were used to summarise respondent
+characteristics, study habits, direct method comparisons, preferences,
+and reported difficulties. For five-point rating questions, average
+scores were calculated and are presented out of 5 to make the results
+easier to understand. For multiple-answer questions, each selected
+option was counted separately and percentages were calculated using the
+26 respondents as the denominator; therefore, percentages across options
+may exceed 100\%. No inferential significance tests were performed, and
+no composite outcome score was reported. The analysis is descriptive and
+is intended to summarise this sample rather than estimate effects for a
+wider student population.
+
+\emph{\textbf{2.4 Ethical Considerations}}
+
+Participation was voluntary. The exported Google Forms response file
+contains email addresses automatically captured by the form platform,
+although names and student identification numbers were not collected.
+These email addresses were excluded from the statistical analysis and
+are not reproduced in this report. Because email addresses were
+captured, the responses should be treated as confidential rather than
+fully anonymous. The report presents only aggregated findings and does
+not identify individual respondents.
+
+\textbf{\textsc{3.0 FINDINGS AND DISCUSSION}}
+
+\emph{\textbf{3.1 Respondent Profile}}
+
+The analysis included 26 undergraduate respondents. Four respondents
+(15.4\%) were in the 1st--2nd semesters, six (23.1\%) in the 3rd--4th
+semesters, fourteen (53.8\%) in the 5th--6th semesters, and two (7.7\%)
+in the 7th--8th semesters. Fourteen respondents (53.8\%) were enrolled
+in BS Computer Science; the remaining respondents selected Other (5;
+19.2\%), BS Software Engineer (2; 7.7\%), BS Data Science (2; 7.7\%), BS
+Artificial Intelligence (2; 7.7\%), or BS Electrical Engineering (1;
+3.8\%). AI use was reported as very occasional by 12 respondents
+(46.2\%), often by 11 (42.3\%), and sometimes by three (11.5\%). ChatGPT
+and Claude were each selected by 16 respondents (61.5\%), while Google
+Gemini was selected by ten (38.5\%); respondents could select more than
+one tool. Group-study frequency varied: 11 (42.3\%) selected rarely,
+seven (26.9\%) sometimes, four (15.4\%) very often, three (11.5\%)
+never, and one (3.8\%) always. These figures describe this sample and
+are not university-wide estimates.
+
+\emph{\textbf{3.2 Perceived Understanding (RQ1)}}
+
+On the five-point scale, students gave AI tools an average rating of
+4.12 out of 5 for helping them understand difficult topics. They also
+tended to agree that AI helped them understand concepts more quickly
+(average rating: 3.96 out of 5), provided explanations that made
+difficult topics easier to learn (3.85 out of 5), and supported
+independent study (3.88 out of 5). For group study, the average rating
+was 3.31 out of 5 for the statement that discussing topics with
+classmates improves understanding and 3.27 out of 5 for learning
+different perspectives and ideas. In the direct comparison question, 11
+students (42.3\%) selected AI-assisted individual study as more helpful
+for understanding difficult concepts, ten (38.5\%) selected both
+equally, and five (19.2\%) selected group study.
+
+These results indicate a favourable perception of AI-assisted learning
+for understanding difficult material in this sample. However, the
+questionnaire's direct comparison item records students' opinions, not
+an objective test of knowledge or a controlled comparison of learning
+performance.
+
+\emph{\textbf{3.3 Perceived Retention After One Week (RQ2)}}
+
+For the one-week recall questions, the average self-reported rating was
+3.27 out of 5 for material studied through group discussions, compared
+with 2.92 out of 5 for material studied using AI tools. On the direct
+question asking which method helped students remember information for
+longer, 11 respondents (42.3\%) selected both equally, six (23.1\%)
+selected AI-assisted individual study, five (19.2\%) selected group
+study, three (11.5\%) were not sure, and one (3.8\%) selected neither.
+
+The group-discussion rating was 0.35 points higher on the five-point
+scale in this sample. However, the difference is descriptive only:
+respondents reported how well they usually remembered material after one
+week, and the study did not administer a controlled delayed-recall test.
+The direct-choice results also show that the largest group selected both
+methods equally.
+
+\emph{\textbf{3.4 Difficulties with Each Learning Method (RQ3)}}
+
+The most frequently selected difficulty with AI-assisted study was
+overdependence on AI, reported by 16 respondents (61.5\%). Incorrect or
+misleading information was selected by nine (34.6\%), difficulty
+understanding AI-generated explanations by seven (26.9\%), and no major
+problems by seven (26.9\%). Respondents could select more than one
+option, so these categories are not mutually exclusive.
+
+For group study, distractions and unnecessary discussions were the most
+common difficulty, selected by 18 respondents (69.2\%). Lack of
+concentration was selected by 13 (50.0\%), time-management problems by
+nine (34.6\%), and differences in understanding and unequal
+participation by six respondents each (23.1\%). Five respondents
+(19.2\%) selected no major problems. Multiple responses were allowed.
+
+\emph{\textbf{3.5 Overall Preference and Student Feedback}}
+
+A majority of respondents (15; 57.7\%) preferred a combination of
+AI-assisted study and group study. Ten (38.5\%) preferred AI-assisted
+individual study, while one (3.8\%) preferred group study alone. When
+asked which method helped them solve academic problems more effectively,
+15 (57.7\%) selected AI-assisted individual study, six (23.1\%) selected
+both equally, and five (19.2\%) selected group study. In addition, 20
+respondents (76.9\%) believed AI tools should be used as a regular part
+of university education, four (15.4\%) answered maybe, and two (7.7\%)
+answered no.
+
+\textbf{\textsc{TABLE I. SUMMARY OF SELECTED SURVEY RESULTS (N = 26)}}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Summary of Selected Survey Results (N = 26)}
+\begin{tabularx}{\columnwidth}{|>{\raggedright\arraybackslash}p{0.34\columnwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Survey measure} & \textbf{Result} \\
+\hline
+AI helpfulness for difficult topics & Average rating: 4.12 out of 5 \\
+\hline
+Understanding difficult concepts & AI: 42.3\%; both equally: 38.5\%; group: 19.2\% \\
+\hline
+Remembering information longer & Both equally: 42.3\%; AI: 23.1\%; group: 19.2\%; not sure: 11.5\%; neither: 3.8\% \\
+\hline
+Solving academic problems & AI: 57.7\%; both equally: 23.1\%; group: 19.2\% \\
+\hline
+One-week recall rating & Group study: 3.27/5; AI-assisted study: 2.92/5 \\
+\hline
+Overall study preference & Combination: 57.7\%; AI: 38.5\%; group: 3.8\% \\
+\hline
+AI in university education & Yes: 76.9\%; maybe: 15.4\%; no: 7.7\% \\
+\hline
+Most common difficulty & AI overdependence: 61.5\%; group distractions: 69.2\% \\
+\hline
+\end{tabularx}
+\end{table}
+
+\emph{Note: Percentages use 26 respondents as the denominator.
+Multiple-answer difficulty percentages may exceed 100\%. Average ratings
+are out of 5.}
+
+\includegraphics[width=3.42in,height=2.00771in]{image1.png}
+
+\emph{Fig. 1. Students' responses to direct learning-method comparison
+questions (n = 26).}
+
+The open-ended responses reflected different perceived strengths of the
+two approaches. Students described AI as quick, flexible, and useful
+when help was not immediately available from another person. They also
+valued its ability to break down difficult concepts and provide
+examples. For group study, respondents mentioned hearing other
+perspectives, discussing confusing points, and noticing details they
+might miss when studying alone. These comments are illustrative themes
+from the written responses; they were not treated as a separate coded
+qualitative dataset.
+
+\emph{\textbf{3.6 Discussion}}
+
+The findings indicate that students in this sample viewed AI-assisted
+study favourably for understanding difficult topics and solving academic
+problems. This positive perception is consistent with literature
+describing the potential of conversational AI to provide accessible
+explanations and personalised support {[}1{]}--{[}3{]}. However, the
+high proportion reporting overdependence and the concern about
+inaccurate information echo risks identified in prior work
+{[}2{]}--{[}5{]}. The group-study items also received moderate ratings,
+and the average one-week recall rating for group study was higher than
+the average rating for AI-assisted study. This pattern is compatible
+with research on cooperative learning, which has reported benefits for
+achievement and attitudes {[}7{]}, although the present survey does not
+test that effect experimentally.
+
+The reported difficulties show that neither method is free from
+problems. AI can provide quick assistance, but overdependence and
+misleading information may reduce the value of that assistance when
+students accept answers without checking them. Group study can expose
+students to different ideas, but discussions may drift away from the
+topic and participation may be unequal. The strong preference for
+combining the approaches (57.7\%) suggests that respondents often view
+them as complementary: AI can provide an initial explanation, while peer
+discussion can help students question, explain, and test that
+understanding.
+
+Overall, the descriptive results support treating AI as a support tool
+rather than a replacement for students' own reasoning or interaction
+with classmates. The survey does not show that a combined approach
+produces higher achievement; it shows that this was the most preferred
+approach among the 26 respondents. Larger studies using objective tests
+and delayed-recall measures are needed to evaluate whether the perceived
+benefits translate into measurable learning outcomes.
+
+\emph{\textbf{3.7 Limitations}}
+
+The findings should be interpreted in light of several limitations. The
+sample consisted of 26 students recruited through convenience sampling
+at one university, and it was weighted toward students in the 5th--6th
+semesters and BS Computer Science. The questionnaire measured students'
+perceptions and retrospective reports of one-week recall rather than
+performance on an objective learning or delayed-recall test. The
+cross-sectional design did not control for prior knowledge, course
+subject, study time, or how frequently each respondent used the two
+methods. In addition, the difficulty questions allowed multiple
+selections and therefore measured the types of problems reported, not
+the intensity of difficulty. The results cannot be generalised to all
+FAST students or used to claim that one method causes better learning.
+
+\textbf{\textsc{4.0 CONCLUSION}}
+
+This study compared AI-assisted individual study with face-to-face group
+study using 26 undergraduate survey responses. Respondents gave AI tools
+an average rating of 4.12 out of 5 for helping them understand difficult
+topics, and AI-assisted study was the most frequently selected method
+for solving academic problems. Group discussions received a higher
+average self-reported one-week recall rating (3.27 out of 5) than
+AI-assisted study (2.92 out of 5), while the largest share of
+respondents selected both methods equally when asked which helped them
+remember information longer. Overall, 57.7\% preferred a combination of
+AI-assisted study and group study. These results describe perceptions in
+a small convenience sample and do not demonstrate causal or objectively
+measured learning gains.
+
+The findings point to a practical role for both approaches. AI may help
+students obtain quick explanations and examples, while group study
+provides opportunities to exchange perspectives and discuss unclear
+ideas. A balanced approach is reasonable for this sample, provided
+students verify AI-generated information and keep peer discussions
+focused.
+
+\emph{\textbf{4.1 Recommendation}}
+
+\begin{quote}
+1) Students should use AI to clarify concepts, request examples, and
+practise recall, but should try to solve problems and explain ideas
+independently before relying on generated answers.
+
+2) AI-generated information should be checked against lecture notes,
+textbooks, or other reliable course material, especially when an answer
+appears uncertain or conflicts with what was taught.
+
+3) Students can follow AI-assisted study with a short group discussion
+in which each member explains a concept, asks questions, or solves a
+problem.
+
+4) Group study sessions should have a clear topic, a time limit, and
+simple participation roles so that discussion remains focused and work
+is shared fairly.
+
+5) Instructors should give students practical guidance on responsible AI
+use, including how to verify answers and how to use AI without avoiding
+the thinking required for learning.
+
+6) Future studies should include a larger and more varied group of
+students and use objective measures, such as short tests or delayed
+recall tasks, alongside self-reported opinions.
+\end{quote}
+
+\textbf{\textsc{APPENDIX A. QUESTIONNAIRE}}
+
+The following questions were included in the Google Forms questionnaire
+used for data collection. The rating scale was five points where
+indicated.
+
+\emph{\textbf{Section 1: Student Information}}
+
+1. What is your current semester?
+
+2. What is your degree program?
+
+3. How often do you use AI tools for academic purposes?
+
+\emph{\textbf{Section 2: AI-Assisted Learning}}
+
+4. Which AI tools do you commonly use for studying?
+
+5. How helpful are AI tools in understanding difficult topics? (1--5:
+Not helpful at all to Extremely helpful)
+
+6. AI tools help me understand concepts more quickly. (1--5: Strongly
+disagree to Strongly agree)
+
+7. AI tools provide explanations that make difficult topics easier to
+learn. (1--5)
+
+8. I can study independently more effectively with the help of AI tools.
+(1--5)
+
+9. What problems do you face when using AI tools for learning? (Select
+all that apply)
+
+\emph{\textbf{Section 3: Group Study}}
+
+10. How often do you study with classmates or friends?
+
+11. Discussing topics with classmates improves my understanding. (1--5)
+
+12. Group study helps me learn different perspectives and ideas. (1--5)
+
+13. Group discussions help me remember information for a longer time.
+(1--5)
+
+14. What difficulties do you face during group study? (Select all that
+apply)
+
+\emph{\textbf{Section 4: Learning Outcomes and Retention}}
+
+15. Which study method helps you understand difficult concepts better?
+
+16. Which method helps you remember information for a longer time?
+
+17. Which method helps you solve academic problems more effectively?
+
+18. After one week, how well do you usually remember information studied
+using AI tools? (1--5: Very poorly to Very well)
+
+19. After one week, how well do you usually remember information studied
+through group discussions? (1--5: Very poorly to Very well)
+
+20. Overall, which learning method do you prefer?
+
+\emph{\textbf{Section 5: General Opinion}}
+
+21. Do you think AI tools should be used as a regular part of university
+education?
+
+22. In your opinion, what is the biggest advantage of AI-assisted
+learning?
+
+23. In your opinion, what is the biggest advantage of group study?
+
+24. Any additional suggestions or comments about AI-assisted learning
+and group study?
+
+\textbf{\textsc{REFERENCES}}
+
+{[}1{]} E. Kasneci et al., ``ChatGPT for good? On opportunities and
+challenges of large language models for education,'' Learning and
+Individual Differences, vol. 103, Art. no. 102274, 2023, doi:
+10.1016/j.lindif.2023.102274.
+
+{[}2{]} C. K. Lo, ``What is the impact of ChatGPT on education? A rapid
+review of the literature,'' Education Sciences, vol. 13, no. 4, Art. no.
+410, 2023, doi: 10.3390/educsci13040410.
+
+{[}3{]} A. Tlili et al., ``What if the devil is my guardian angel:
+ChatGPT as a case study of using chatbots in education,'' Smart Learning
+Environments, vol. 10, Art. no. 15, 2023, doi:
+10.1186/s40561-023-00237-x.
+
+{[}4{]} H. Bastani, O. Bastani, A. Sungu, H. Ge, Ö. Kabakcı, and R.
+Mariman, ``Generative AI without guardrails can harm learning: Evidence
+from high school mathematics,'' Proceedings of the National Academy of
+Sciences, vol. 122, no. 26, Art. no. e2422633122, 2025, doi:
+10.1073/pnas.2422633122.
+
+{[}5{]} Y. Fan et al., ``Beware of metacognitive laziness: Effects of
+generative artificial intelligence on learning motivation, processes,
+and performance,'' British Journal of Educational Technology, vol. 56,
+no. 2, pp. 489--530, 2025, doi: 10.1111/bjet.13544.
+
+{[}6{]} N. Kosmyna et al., ``Your brain on ChatGPT: Accumulation of
+cognitive debt when using an AI assistant for essay writing task,''
+arXiv preprint arXiv:2506.08872, 2025.
+
+{[}7{]} E. Kyndt et al., ``A meta-analysis of the effects of
+face-to-face cooperative learning. Do recent studies falsify or verify
+earlier findings?,'' Educational Research Review, vol. 10, pp. 133--149,
+2013, doi: 10.1016/j.edurev.2013.02.002.
+
+{[}8{]} H. Jeong, C. E. Hmelo-Silver, and K. Jo, ``Ten years of
+computer-supported collaborative learning: A meta-analysis of CSCL in
+STEM education during 2005--2014,'' Educational Research Review, vol.
+28, Art. no. 100284, 2019, doi: 10.1016/j.edurev.2019.100284.
+
+\end{document}
